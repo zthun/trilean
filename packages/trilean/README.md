@@ -1,14 +1,18 @@
 # Trilean
 
-Provides a three-state logic type whose values are `true`, `false`, and
-`ZTrilean.Indeterminate`. The indeterminate value is the string
-`"indeterminate"`, rather than `null` or `undefined`.
+Use `@zthun/trilean` to model three-state values, such as a checkbox that can be
+checked, unchecked, or indeterminate. The three values are `true`, `false`, and
+`ZTrilean.Indeterminate`, whose value is the string `"indeterminate"`.
+
+The package supports ES modules and CommonJS and includes TypeScript
+declarations. It has no runtime or peer dependencies.
 
 ## Installation
 
 ```sh
 # npm
 npm install @zthun/trilean
+
 # Yarn
 yarn add @zthun/trilean
 ```
@@ -42,14 +46,16 @@ ZTrilean.parse("not-a-trilean", true);
 
 // Returns true
 ZTrilean.is(true);
+// Returns true
 ZTrilean.is(false);
+// Returns true
 ZTrilean.is(ZTrilean.Indeterminate);
 // Returns false
 ZTrilean.is("string is not a trilean");
 // Returns true and narrows the type to indeterminate
 ZTrilean.isIndeterminate(ZTrilean.Indeterminate);
 
-// Convert values to trileans.
+// Convert values to trilean types.
 ZTrilean.convert(1); // true
 ZTrilean.convert(0); // false
 ZTrilean.convert("TRUE"); // true
@@ -70,3 +76,12 @@ values are converted to booleans according to their truthiness.
 `ZTrilean.is` and `ZTrilean.isIndeterminate` are TypeScript type guards. Use
 `ZTrilean.is` to check whether an unknown value is a trilean, and
 `ZTrilean.isIndeterminate` to check whether a trilean is indeterminate.
+
+## Exports
+
+| Export          | Kind       | Description                                                         |
+| --------------- | ---------- | ------------------------------------------------------------------- |
+| `ZTrilean`      | Class      | Provides the indeterminate value and static helpers.                |
+| `trilean`       | Type alias | A boolean or the indeterminate value.                               |
+| `indeterminate` | Type alias | The string literal `"indeterminate"`.                               |
+| `ZIntrinsic`    | Type alias | A union of JavaScript type labels and the custom `"trilean"` label. |
