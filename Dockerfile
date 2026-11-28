@@ -1,21 +1,22 @@
-FROM node:lts as setup
+FROM node:lts AS setup
+RUN npm install --global corepack && corepack enable
 WORKDIR /usr/dev
 COPY . .
 RUN yarn install
 
-FROM setup as analyze
+FROM setup AS analyze
 RUN yarn lint
 
-FROM setup as check
+FROM setup AS check
 RUN yarn check
 
-FROM setup as test
+FROM setup AS test
 RUN yarn test
 
-FROM setup as build
+FROM setup AS build
 RUN yarn build
 
-FROM build as release
+FROM build AS release
 USER root
 RUN git config --global credential.helper store && \
     git config --global user.name "Circle CI" && \
