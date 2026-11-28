@@ -15,27 +15,27 @@
   "scripts": {
     "clean": "rimraf --glob 'dist' 'reports' 'coverage' '*.tgz' '*.log' 'packages/**/dist' 'packages/**/docs' 'packages/**/*.tgz' 'packages/**/*.log' 'packages/**/.certificates'",
     "test": "vitest --run --coverage",
-    "lint": "eslint",
+    "lint": "eslint .",
     "check": "tsc --noEmit",
     "build": "lerna run build",
     "make": "yarn clean && yarn lint && yarn check && yarn test && yarn build"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.3",
-    "@commitlint/config-angular": "^21.2.3",
-    "@types/node": "^26.6.5",
-    "@vitest/coverage-v8": "^5.0.4",
-    "@zthun/janitor-eslint-config": "^21.2.5",
-    "@zthun/janitor-ts-config": "^21.1.3",
-    "@zthun/janitor-vite": "^21.2.5",
-    "eslint": "^10.12.0",
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-angular": "^21.2.4",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@zthun/janitor-eslint-config": "^21.2.8",
+    "@zthun/janitor-ts-config": "^21.2.8",
+    "@zthun/janitor-vite": "^21.2.8",
+    "eslint": "^10.16.0",
     "husky": "^9.1.7",
-    "lerna": "^10.1.1",
-    "prettier": "^3.9.10",
-    "rimraf": "^6.1.3",
+    "lerna": "^10.1.3",
+    "prettier": "^3.10.1",
+    "rimraf": "^6.1.4",
     "typescript": "^6.0.3",
-    "vite": "^8.3.4",
-    "vitest": "^5.0.4"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   },
-  "packageManager": "yarn@4.18.1"
+  "packageManager": "yarn@4.19.0"
 }
