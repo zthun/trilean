@@ -1,5 +1,5 @@
 /**
- * Intrinsic types as a type.
+ * Built-in JavaScript type labels supported by this union, plus `"trilean"`.
  */
 export type ZIntrinsic =
   | "bigint"
