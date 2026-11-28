@@ -3,7 +3,7 @@ version: 2.1
 executors:
   system:
     machine:
-      image: ubuntu-2004:202111-02
+      image: ubuntu-2404:current
 
 commands:
   run_docker_target:
@@ -12,16 +12,15 @@ commands:
         type: string
     steps:
       - checkout
-      - run: mkdir .secrets
-      - run: echo $GIT_CREDENTIALS >> .secrets/.git-credentials
-      - run: echo $NPM_CREDENTIALS >> .secrets/.npmrc
-      - run: ls -al .secrets
       - run:
           command: |
+            npm_id_token="$(circleci run oidc get --claims '{"aud": "npm:registry.npmjs.org"}')"
+            test -n "$npm_id_token"
+            credentials_file="$(mktemp)
+            trap 'rm -f "$credentials_file"' EXIT
+            printf '%s\n' "$GIT_CREDENTIALS" > "$credentials_file"
             export DOCKER_BUILDKIT=1
-            docker build --target <<parameters.target>> --secret id=GIT_CREDENTIALS,src=.secrets/.git-credentials --secret id=NPM_CREDENTIALS,src=.secrets/.npmrc --progress=plain .
-      - run: rm -fr .secrets
-
+            docker build --target <<parameters.target>> --secret id=GIT_CREDENTIALS,src=$credentials_file --secret id=NPM_ID_TOKEN,src=env --progress=plain .
 jobs:
   analyze:
     executor: system
