@@ -18,6 +18,7 @@
     "lint": "eslint .",
     "check": "tsc --noEmit",
     "build": "lerna run build",
+    "release": "lerna publish --yes --conventional-commits --loglevel verbose --concurrency 1",
     "make": "yarn clean && yarn lint && yarn check && yarn test && yarn build"
   },
   "devDependencies": {
