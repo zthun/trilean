@@ -48,12 +48,12 @@ jobs:
     environment:
       DOCKER_BUILDKIT: "1"
     steps:
-      - checkout
+      - checkout:
+          method: full
       - run:
           name: Configure git https remote
           command: |
             git remote set-url origin https://github.com/zthun/trilean.git
-            git checkout latest
       - run:
           name: Build all packages
           command: |
