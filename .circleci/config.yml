@@ -52,7 +52,7 @@ jobs:
       - run:
           name: Configure git https remote
           command: |
-            git remote set-url origin https://github.com/zthun/janitor.git
+            git remote set-url origin https://github.com/zthun/trilean.git
             git checkout latest
       - run:
           name: Build all packages
