@@ -48,14 +48,12 @@ jobs:
     environment:
       DOCKER_BUILDKIT: "1"
     steps:
-      - checkout:
-          method: full
+      - checkout
       - run:
           name: Configure git https remote
           command: |
             git remote set-url origin https://github.com/zthun/janitor.git
             git checkout latest
-            git pull
       - run:
           name: Build all packages
           command: |
