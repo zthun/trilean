@@ -13,6 +13,7 @@ commands:
     steps:
       - checkout
       - run:
+          name: Run docker target <<parameters.target>>
           command: |
             export DOCKER_BUILDKIT=1
             docker build --target <<parameters.target>> --progress=plain .
@@ -44,18 +45,28 @@ jobs:
 
   release:
     executor: system
+    environment:
+      DOCKER_BUILDKIT: "1"
     steps:
-      - checkout
+      - checkout:
+          method: full
       - run:
+          name: Configure git https remote
           command: |
+            git remote set-url origin https://github.com/zthun/janitor.git
+      - run:
+          name: Build all packages
+          command: |
+            docker build --target build --progress=plain .
+      - run:
+          name: Authenticate and release updated packages
+          command: |
+            : "${GIT_CREDENTIALS:?Missing Git release credentials}"
             NPM_ID_TOKEN="$(circleci run oidc get --claims '{"aud": "npm:registry.npmjs.org"}')"
             test -n "$NPM_ID_TOKEN"
-            credentials_file="$(mktemp)"
-            trap 'rm -f "$credentials_file"' EXIT
-            printf '%s\n' "$GIT_CREDENTIALS" > "$credentials_file"
-            export DOCKER_BUILDKIT=1 NPM_ID_TOKEN
-            docker build --target release --progress=plain \
-              --secret "id=GIT_CREDENTIALS,src=$credentials_file" \
+            export NPM_ID_TOKEN
+            docker buildx build --target release --no-cache-filter release --progress=plain \
+              --secret id=GIT_CREDENTIALS,env=GIT_CREDENTIALS \
               --secret id=NPM_ID_TOKEN,env=NPM_ID_TOKEN .
 
 workflows:
