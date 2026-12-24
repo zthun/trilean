@@ -1,4 +1,5 @@
 {
+  "npmClient": "yarn",
   "stream": true,
   "version": "3.0.3",
   "nx": true,
