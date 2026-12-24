@@ -1,4 +1,4 @@
-# Woodpecker pipeline for janitor.
+# Woodpecker pipeline for trilean.
 #
 # Checks, analysis, tests, and builds run here using the host docker daemon
 # (the agent has docker.sock bound). The release step does NOT publish: it
