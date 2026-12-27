@@ -46,4 +46,4 @@ steps:
         from_secret: CIRCLE_TOKEN
     commands:
       - npm install --global @zthun/janitor-cli
-      - janitor run-circle-pipeline zthun cirque --branch latest --wait 5m
+      - janitor run-circle-pipeline zthun trilean --branch latest --wait 5m
